@@ -1,0 +1,71 @@
+# =====================================================================
+#  PENGATURAN TES
+#  Cara termudah: ubah semua pengaturan ini dari Panel Administrator,
+#  menu "Pengaturan Tes". Berkas ini akan diperbarui otomatis.
+#
+#  Bila ingin mengubah langsung di sini:
+#   - ubah hanya nilai di sebelah KANAN tanda titik dua (:)
+#   - teks diapit tanda petik "seperti ini"; true = ya, false = tidak
+#   - jangan menghapus spasi di awal baris
+#   - simpan berkas, lalu jalankan ulang aplikasi
+# =====================================================================
+
+# ---------- 1. Identitas ----------
+lembaga:
+  nama: "SMP Negeri Contoh Yogyakarta"
+  logo: "logo.png"            # berkas di ubah-di-sini/gambar/ ("" bila tanpa logo)
+
+# ---------- 2. Pelaksanaan tes ----------
+tes:
+  judul: "Asesmen Matematika Kelas IX"
+  mode: "CAT"                 # "CAT" (adaptif) atau "CBT" (soal tetap)
+  durasi_menit: 60            # lama tes dalam menit
+  pakai_token: true           # true = peserta wajib memasukkan token (dikelola di menu Token Ujian)
+  token: "MATH26"             # token awal, dipakai hanya pada saat aplikasi pertama kali dijalankan
+  peserta_terdaftar: false    # true = hanya peserta di menu Data Peserta yang boleh masuk (nomor + kata sandi)
+  satu_kali: false            # true = peserta yang sudah selesai tidak bisa mengulang kecuali diizinkan admin
+  acak_opsi: true             # true = urutan pilihan jawaban diacak untuk setiap peserta
+  alamat_keluar: ""           # alamat situs untuk tombol Keluar di halaman akhir, mis. "https://www.iain-bone.ac.id" ("" = tanpa tombol Keluar)
+  petunjuk:                   # petunjuk yang dibaca peserta sebelum mulai
+    - "Bacalah setiap soal dengan teliti sebelum menjawab."
+    - "Pilih satu jawaban yang paling tepat dengan mengklik pilihan A, B, C, atau D."
+    - "Waktu berjalan sejak tombol Mulai ditekan. Tes otomatis berakhir saat waktu habis."
+    - "Jangan menutup atau memuat ulang halaman browser selama tes berlangsung."
+
+# ---------- 3. Administrator ----------
+admin:
+  kata_sandi: "admin123"      # GANTI sebelum tes sungguhan!
+
+# ---------- 4. Khusus mode CBT (soal dari ubah-di-sini/instrumen_cbt.xlsx) ----------
+cbt:
+  acak_soal: true             # true = urutan soal diacak untuk setiap peserta; false = sesuai urutan di instrumen
+  jumlah_soal: 0              # 0 = semua soal instrumen dipakai (disarankan); angka lain = diambil sebagian
+
+# ---------- 5. Khusus mode CAT (soal dari ubah-di-sini/bank_soal.xlsx) ----------
+cat:
+  theta_awal: 0               # perkiraan kemampuan awal (0 = rata-rata)
+  butir_min: 10               # tes tidak berhenti sebelum jumlah soal ini
+  butir_maks: 30              # tes pasti berhenti pada jumlah soal ini
+  se_maks: 0.30               # tes berhenti bila galat baku (SE) sudah sekecil ini
+  kontrol_paparan: 5          # soal diundi dari 5 soal terbaik (1 = tanpa pengacakan)
+  batas_paparan: 0.30         # soal yang sudah muncul pada >30% peserta disisihkan sementara (1 = tanpa batas)
+  batas_lulus: null           # batas lulus pada skala theta, misalnya 0.5; tes berhenti bila peserta jelas di atas/di bawahnya (null = tidak dipakai)
+  keyakinan_klasifikasi: 0.95 # tingkat keyakinan aturan batas lulus (0.90 atau 0.95)
+  keseimbangan_konten:        # proporsi soal per domain, jumlahnya 1 (hapus bagian ini bila tidak dipakai)
+    Bilangan: 0.30
+    Aljabar: 0.30
+    Geometri: 0.20
+    Statistika: 0.20
+
+# ---------- 6. Estimasi kemampuan (IRT) ----------
+irt:
+  metode_estimasi: "EAP"      # metode mirt::fscores(): "EAP" (disarankan), "MAP", "ML", atau "WLE"
+  metode_akhir: "sama"        # metode untuk skor akhir: "sama" (seperti metode_estimasi), "EAP", "MAP", "ML", atau "WLE"
+  konstanta_D: 1              # 1 (logistik, seperti mirt) atau 1.702 bila parameter berskala normal
+
+# ---------- 7. Skor laporan ----------
+skor:
+  jenis: "0-100"              # "0-100", "T" (rerata 50, SD 10), atau "linear"
+  rerata: 500                 # hanya dipakai bila jenis "linear"
+  sd: 100                     # hanya dipakai bila jenis "linear"
+  tampilkan_ke_peserta: true  # true = peserta melihat skornya di akhir tes

@@ -1,0 +1,22 @@
+# Data peserta dan hasil tes TIDAK boleh diunggah ke repositori publik
+hasil/*
+!hasil/.gitkeep
+data/*
+!data/.gitkeep
+**/cadangan/
+*.bak
+
+# Keluaran simulasi yang dibuat ulang setiap kali dijalankan
+simulasi/hasil_simulasi.csv
+simulasi/hasil_bersyarat.csv
+
+# R dan RStudio
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+rsconnect/
+
+# Sistem operasi
+.DS_Store
+Thumbs.db
